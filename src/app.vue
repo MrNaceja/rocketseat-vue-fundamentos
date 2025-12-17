@@ -20,6 +20,9 @@ function decrementCount() {
 function resetCount() {
   count.value = 0;
 }
+
+const canDecrement = computed(() => count.value > -5);
+const canReset = computed(() => !canDecrement.value || count.value > 5);
 </script>
 
 <template>
@@ -27,8 +30,8 @@ function resetCount() {
   <Badge status="active">Active</Badge>
   <Badge status="inactive">Inactive</Badge>
   <Button @action="incrementCount">+1</Button>
-  <Button @action="decrementCount">-1</Button>
-  <Button @action="resetCount">Reset</Button>
+  <Button @action="decrementCount" :disabled="!canDecrement">-1</Button>
+  <Button @action="resetCount" :disabled="!canReset">Reset</Button>
 </template>
 
 <style>
