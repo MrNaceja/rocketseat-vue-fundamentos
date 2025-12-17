@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import Badge from "@/components/badge.vue";
 import Button from "@/components/button.vue";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 
-const count = ref(0);
+const count = ref(Number(localStorage.getItem("count") ?? "0"));
 
 const computedCountColor = computed(() => {
   if (count.value > 0) return "green";
@@ -20,6 +20,14 @@ function decrementCount() {
 function resetCount() {
   count.value = 0;
 }
+
+watch(count, (newCountValue) => {
+  localStorage.setItem("count", String(newCountValue));
+});
+
+watch(computedCountColor, (newColor, oldColor) => {
+  alert(`Current color count is ${newColor}. Previously was ${oldColor}`);
+});
 
 const canDecrement = computed(() => count.value > -5);
 const canReset = computed(() => !canDecrement.value || count.value > 5);
